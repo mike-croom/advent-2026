@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daily building instructions for the 2026 Mini Winter Village advent calendar. A new door opens every morning, December 1 to 24.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Advent 2026 · Mini Winter Village">
+<meta property="og:description" content="A new door opens every morning, December 1 to 24.">
+<meta property="og:url" content="https://mike-croom.github.io/advent-2026/">
+<meta property="og:image" content="https://mike-croom.github.io/advent-2026/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Advent 2026">
+<meta name="theme-color" content="#b3261e">
 <title>Winter Village Advent 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
@@ -50,6 +63,8 @@ header.top{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
 .door.locked{background:var(--locked);color:var(--locked-ink);cursor:default;box-shadow:none}
 .door.locked::before{display:none}
 .door.locked .t{font-weight:500}
+.door.soon{outline:2px dashed var(--gold);outline-offset:2px}
+.door.soon .t{color:var(--ink);font-weight:600;white-space:pre-line}
 .door:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:16px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -151,7 +166,7 @@ body.locked{overflow:hidden}
   <p class="foot">Made with love for family and friends.</p>
 </div>
 
-<script src="days.js"></script>
+<script>document.write('<script src="days.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 const pad = n => String(n).padStart(2,"0");
 const src = (d,p) => `pages/day-${pad(d)}/p${pad(p)}.png`;
@@ -162,17 +177,36 @@ const img = document.getElementById("page"), count = document.getElementById("co
 const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
 let cur = {d:0,p:1};
 
-// Today's door gets a gold ring during December
-const now = new Date(); const todayN = now.getMonth()===11 ? now.getDate() : 0;
+// Dates follow New York time, which is when the nightly release runs
+function nyNow(){ const o={}; new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>o[x.type]=+x.value); return o; }
+const ny = nyNow();
+const todayN = ny.month===12 ? ny.day : 0;
+// The door that opens at the next midnight (only shown within the last 24 hours)
+const nextN = ny.month===11 && ny.day===30 ? 1 : (ny.month===12 && ny.day<24 ? ny.day+1 : 0);
+const loadedAt = Date.now();
+const msToMidnight = (86400 - (ny.hour*3600 + ny.minute*60 + ny.second))*1000;
+function soonLabel(){
+  const left = msToMidnight - (Date.now()-loadedAt);
+  if (left <= 0) return "Opening now";
+  const mins = Math.ceil(left/60000), h = Math.floor(mins/60), m = mins%60;
+  return "Opens in\n" + (h ? h + "h " : "") + m + "m";
+}
 
 for (let d=1; d<=24; d++){
   const open = !!DAYS[d];
+  const soon = !open && d===nextN;
   const b = document.createElement(open ? "button" : "div");
-  b.className = "door" + (open ? "" : " locked") + (d===todayN && open ? " today" : "");
+  b.className = "door" + (open ? "" : " locked") + (soon ? " soon" : "") + (d===todayN && open ? " today" : "");
   if (open){ b.type="button"; b.setAttribute("aria-label",`Day ${d}: ${DAYS[d].title}`); b.onclick=()=>{location.hash="day-"+d}; }
   else b.setAttribute("aria-label",`Day ${d}, opens December ${d}`);
-  b.innerHTML = `<span class="n">${d}</span><span class="t">${open ? DAYS[d].title : "Dec " + d}</span>`;
+  b.innerHTML = `<span class="n">${d}</span><span class="t">${open ? DAYS[d].title : (soon ? soonLabel() : "Dec " + d)}</span>`;
   board.appendChild(b);
+}
+const soonDoor = board.querySelector(".soon .t");
+if (soonDoor){
+  setInterval(()=>{ soonDoor.textContent = soonLabel();
+    // a few minutes after midnight, reload once so the new door appears
+    if (Date.now()-loadedAt > msToMidnight + 8*60000 && !document.hidden) location.reload(); }, 30000);
 }
 
 function show(p){
