@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winter Village Advent 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: an advent board of 24 numbered doors; tapping an open door shows that day's instruction pages one at a time */
+:root{
+  --bg:#eef3f4;          /* snowy blue-white */
+  --surface:#ffffff;
+  --ink:#16302b;         /* deep pine */
+  --muted:#5b6f6a;
+  --line:#d5e0e0;
+  --door:#b3261e;        /* LEGO-ish red */
+  --door-ink:#ffffff;
+  --pine:#1f6b4a;
+  --locked:#dde6e6;
+  --locked-ink:#7a8b88;
+  --gold:#c9932b;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a19;--surface:#172422;--ink:#e8f0ee;--muted:#9bb0ab;--line:#2a3a37;
+  --door:#d0473c;--door-ink:#ffffff;--pine:#5fbf8f;--locked:#1f2d2b;--locked-ink:#7f948f;--gold:#e0ae4c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a19;--surface:#172422;--ink:#e8f0ee;--muted:#9bb0ab;--line:#2a3a37;
+  --door:#d0473c;--door-ink:#ffffff;--pine:#5fbf8f;--locked:#1f2d2b;--locked-ink:#7f948f;--gold:#e0ae4c;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:600}
+.intro{color:var(--muted);max-width:60ch;margin:8px 0 0}
+header.top{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+/* Calendar */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (min-width:640px){.board{grid-template-columns:repeat(6,1fr);gap:14px}}
+.door{position:relative;aspect-ratio:1;border-radius:12px;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;max-width:100%;
+  background:var(--door);color:var(--door-ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.door .n{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,7vw,2.3rem);line-height:1}
+.door .t{font-size:.7rem;line-height:1.2;text-align:center;opacity:.95;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* LEGO stud on each open door */
+.door::before{content:"";position:absolute;top:7px;left:7px;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.door.today{outline:3px solid var(--gold);outline-offset:2px}
+.door.locked{background:var(--locked);color:var(--locked-ink);cursor:default;box-shadow:none}
+.door.locked::before{display:none}
+.door.locked .t{font-weight:500}
+.door:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* Day view */
+.dayview[hidden],.home[hidden]{display:none!important}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.btn.primary{background:var(--door);border-color:var(--door);color:var(--door-ink)}
+.dayhead{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.dayhead h2{font-size:clamp(1.4rem,5vw,2rem);font-weight:800}
+.viewer{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;touch-action:pan-y pinch-zoom}
+.viewer img{display:block;width:100%;height:auto;aspect-ratio:1521/1075;background:#fff;user-select:none;-webkit-user-drag:none}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.75rem;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.dots button.on{background:var(--pine);border-color:var(--pine);color:#fff}
+/* Full screen: the page fills the whole screen on a black ground; works on iPhone too, where the browser has no real full-screen mode */
+.fsbtn{margin-left:auto}
+.full{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.full[hidden]{display:none!important}
+.full img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}
+.full .tap{position:absolute;top:0;bottom:0;width:30%;border:0;background:transparent;cursor:pointer;color:transparent}
+.full .tap.l{left:0}.full .tap.r{right:0}
+.full .x,.full .fc{position:absolute;font:600 15px/1 var(--body);color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 14px}
+.full .x{top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);cursor:pointer;min-height:44px}
+.full .fc{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums;pointer-events:none}
+.full .hint{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:calc(env(safe-area-inset-left,0px) + 14px);color:#fff;background:rgba(0,0,0,.6);border-radius:10px;padding:8px 12px;z-index:2;font:500 13px/1.3 var(--body);max-width:55%;pointer-events:none}
+body.locked{overflow:hidden}
+.tip{color:var(--muted);font-size:.85rem;margin-top:10px}
+.foot{color:var(--muted);font-size:.8rem;margin-top:32px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.viewer img{transition:opacity .15s}.door{transition:transform .12s}.door:not(.locked):active{transform:scale(.96)}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="home" id="home">
+    <header class="top">
+      <span class="kicker">Mini Winter Village · Year 2</span>
+      <h1>Advent 2026</h1>
+      <p class="intro">Open the box for today, then tap its door to see the building instructions. A new door opens every morning from December 1 to 24.</p>
+    </header>
+    <div class="board" id="board" aria-label="Advent days"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--door)"></i>Ready to build</span><span><i class="sw" style="background:var(--locked)"></i>Opens on its day</span></div>
+  </section>
+
+  <section class="dayview" id="dayview" hidden>
+    <div class="bar"><button class="btn" id="back" type="button">← All days</button><button class="btn fsbtn" id="fs" type="button">⤢ Full screen</button></div>
+    <div class="dayhead"><span class="kicker" id="dkick"></span><h2 id="dtitle"></h2></div>
+    <div class="viewer" id="viewer"><img id="page" alt=""></div>
+    <div class="pager">
+      <button class="btn" id="prev" type="button" aria-label="Previous page">‹ Back</button>
+      <span class="count" id="count"></span>
+      <button class="btn primary" id="next" type="button" aria-label="Next page">Next ›</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Jump to page"></div>
+    <p class="tip">Swipe left or right to turn pages. Pinch to zoom in on small parts. For the biggest view, tap Full screen and turn your phone sideways.</p>
+  </section>
+  <div class="full" id="full" hidden role="dialog" aria-label="Full screen instructions">
+    <img id="fimg" alt="">
+    <button class="tap l" id="fl" type="button" aria-label="Previous page">Back</button>
+    <button class="tap r" id="fr" type="button" aria-label="Next page">Next</button>
+    <span class="hint" id="fhint">Tap the right side for the next page, the left side to go back.</span>
+    <button class="x" id="fx" type="button">✕ Close</button>
+    <span class="fc" id="fcount"></span>
+  </div>
+  <section hidden>
+  </section>
+
+  <p class="foot">Made with love for family and friends.</p>
+</div>
+
+<script src="days.js"></script>
+<script>
+const pad = n => String(n).padStart(2,"0");
+const src = (d,p) => `pages/day-${pad(d)}/p${pad(p)}.png`;
+
+const board = document.getElementById("board");
+const home = document.getElementById("home"), view = document.getElementById("dayview");
+const img = document.getElementById("page"), count = document.getElementById("count");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
+let cur = {d:0,p:1};
+
+// Today's door gets a gold ring during December
+const now = new Date(); const todayN = now.getMonth()===11 ? now.getDate() : 0;
+
+for (let d=1; d<=24; d++){
+  const open = !!DAYS[d];
+  const b = document.createElement(open ? "button" : "div");
+  b.className = "door" + (open ? "" : " locked") + (d===todayN && open ? " today" : "");
+  if (open){ b.type="button"; b.setAttribute("aria-label",`Day ${d}: ${DAYS[d].title}`); b.onclick=()=>{location.hash="day-"+d}; }
+  else b.setAttribute("aria-label",`Day ${d}, opens December ${d}`);
+  b.innerHTML = `<span class="n">${d}</span><span class="t">${open ? DAYS[d].title : "Dec " + d}</span>`;
+  board.appendChild(b);
+}
+
+function show(p){
+  const D = DAYS[cur.d]; cur.p = Math.min(Math.max(1,p), D.pages);
+  img.src = src(cur.d, cur.p); img.alt = `Day ${cur.d}, page ${cur.p} of ${D.pages}`;
+  count.textContent = `Page ${cur.p} of ${D.pages}`;
+  prev.disabled = cur.p===1;
+  next.textContent = cur.p===D.pages ? "Done ✓" : "Next ›";
+  [...dots.children].forEach((b,i)=>b.classList.toggle("on", i+1===cur.p));
+  // preload the next page so turning is instant
+  if (cur.p < D.pages){ const n = new Image(); n.src = src(cur.d, cur.p+1); }
+  if (typeof syncFull === 'function') syncFull();
+}
+function openDay(d){
+  cur = {d, p:1};
+  document.getElementById("dkick").textContent = `Day ${d} · December ${d}`;
+  document.getElementById("dtitle").textContent = DAYS[d].title;
+  dots.innerHTML = "";
+  for (let i=1;i<=DAYS[d].pages;i++){ const b=document.createElement("button"); b.type="button"; b.textContent=i; b.setAttribute("aria-label","Page "+i); b.onclick=()=>show(i); dots.appendChild(b); }
+  home.hidden = true; view.hidden = false; show(1); window.scrollTo(0,0);
+}
+function route(){
+  const m = location.hash.match(/^#day-(\d+)$/); const d = m ? +m[1] : 0;
+  if (d && DAYS[d]) openDay(d); else { view.hidden = true; home.hidden = false; }
+}
+prev.onclick = ()=>show(cur.p-1);
+next.onclick = ()=>{ if (cur.p===DAYS[cur.d].pages) location.hash=""; else show(cur.p+1); };
+document.getElementById("back").onclick = ()=>{ location.hash=""; };
+document.addEventListener("keydown", e=>{ if (view.hidden) return; if (e.key==="ArrowRight") show(cur.p+1); if (e.key==="ArrowLeft") show(cur.p-1); });
+// swipe to turn pages (ignored while pinch-zooming)
+let sx=null, sy=null;
+const vw = document.getElementById("viewer");
+vw.addEventListener("touchstart", e=>{ if (e.touches.length===1){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; } else sx=null; }, {passive:true});
+vw.addEventListener("touchend", e=>{ if (sx===null) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; sx=null;
+  if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5 && (!window.visualViewport || window.visualViewport.scale<=1.01)) show(cur.p + (dx<0?1:-1)); }, {passive:true});
+
+// Full screen view
+const full=document.getElementById("full"), fimg=document.getElementById("fimg"), fcount=document.getElementById("fcount"), fhint=document.getElementById("fhint");
+function syncFull(){ if(full.hidden) return; fimg.src=src(cur.d,cur.p); fimg.alt=img.alt; fcount.textContent=`Page ${cur.p} of ${DAYS[cur.d].pages}`; }
+function openFull(){ full.hidden=false; document.body.classList.add("locked"); syncFull();
+  try{ if(full.requestFullscreen) full.requestFullscreen().catch(()=>{}); else if(full.webkitRequestFullscreen) full.webkitRequestFullscreen(); }catch(e){}
+  setTimeout(()=>{fhint.hidden=true},3500); }
+function closeFull(){ full.hidden=true; fhint.hidden=false; document.body.classList.remove("locked");
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else if(document.webkitFullscreenElement) document.webkitExitFullscreen(); }catch(e){} }
+document.getElementById("fs").onclick=openFull;
+document.getElementById("fx").onclick=closeFull;
+document.getElementById("fl").onclick=()=>show(cur.p-1);
+document.getElementById("fr").onclick=()=>{ if(cur.p<DAYS[cur.d].pages) show(cur.p+1); };
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && !full.hidden) closeFull(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !full.hidden) closeFull(); });
+let fx0=null,fy0=null;
+full.addEventListener("touchstart",e=>{ if(e.touches.length===1){fx0=e.touches[0].clientX;fy0=e.touches[0].clientY;} else fx0=null; },{passive:true});
+full.addEventListener("touchend",e=>{ if(fx0===null) return; const t=e.changedTouches[0],dx=t.clientX-fx0,dy=t.clientY-fy0; fx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&(!window.visualViewport||window.visualViewport.scale<=1.01)) show(cur.p+(dx<0?1:-1)); },{passive:true});
+window.addEventListener("hashchange", ()=>{ if(!full.hidden) closeFull(); route(); });
+route();
+</script>
+
+</body>
+</html>
