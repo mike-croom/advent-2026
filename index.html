@@ -84,6 +84,7 @@ header.top{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
 .count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
 .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.75rem;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.dots button.parts{width:auto;padding:0 10px}
 .dots button.on{background:var(--pine);border-color:var(--pine);color:#fff}
 /* Full screen: the page fills the whole screen on a black ground; works on iPhone too, where the browser has no real full-screen mode */
 .fsbtn{margin-left:auto}
@@ -169,7 +170,10 @@ body.locked{overflow:hidden}
 <script>document.write('<script src="days.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 const pad = n => String(n).padStart(2,"0");
-const src = (d,p) => `pages/day-${pad(d)}/p${pad(p)}.png`;
+// A day with a parts list shows it first ("What's in today's box"), then the step pages
+const off = d => DAYS[d].parts ? 1 : 0;
+const src = (d,p) => (off(d) && p===1) ? `pages/day-${pad(d)}/parts.png` : `pages/day-${pad(d)}/p${pad(p-off(d))}.png`;
+const label = (d,p) => (off(d) && p===1) ? "What's in today's box" : `Page ${p-off(d)} of ${DAYS[d].pages-off(d)}`;
 
 const board = document.getElementById("board");
 const home = document.getElementById("home"), view = document.getElementById("dayview");
@@ -211,8 +215,8 @@ if (soonDoor){
 
 function show(p){
   const D = DAYS[cur.d]; cur.p = Math.min(Math.max(1,p), D.pages);
-  img.src = src(cur.d, cur.p); img.alt = `Day ${cur.d}, page ${cur.p} of ${D.pages}`;
-  count.textContent = `Page ${cur.p} of ${D.pages}`;
+  img.src = src(cur.d, cur.p); img.alt = `Day ${cur.d}: ${label(cur.d,cur.p)}`;
+  count.textContent = label(cur.d,cur.p);
   prev.disabled = cur.p===1;
   next.textContent = cur.p===D.pages ? "Done ✓" : "Next ›";
   [...dots.children].forEach((b,i)=>b.classList.toggle("on", i+1===cur.p));
@@ -225,7 +229,7 @@ function openDay(d){
   document.getElementById("dkick").textContent = `Day ${d} · December ${d}`;
   document.getElementById("dtitle").textContent = DAYS[d].title;
   dots.innerHTML = "";
-  for (let i=1;i<=DAYS[d].pages;i++){ const b=document.createElement("button"); b.type="button"; b.textContent=i; b.setAttribute("aria-label","Page "+i); b.onclick=()=>show(i); dots.appendChild(b); }
+  for (let i=1;i<=DAYS[d].pages;i++){ const b=document.createElement("button"); b.type="button"; const isParts = off(d) && i===1; b.textContent = isParts ? "Parts" : i-off(d); if (isParts) b.className="parts"; b.setAttribute("aria-label", isParts ? "Parts list" : "Page "+(i-off(d))); b.onclick=()=>show(i); dots.appendChild(b); }
   home.hidden = true; view.hidden = false; show(1); window.scrollTo(0,0);
 }
 function route(){
@@ -245,7 +249,7 @@ vw.addEventListener("touchend", e=>{ if (sx===null) return; const t=e.changedTou
 
 // Full screen view
 const full=document.getElementById("full"), fimg=document.getElementById("fimg"), fcount=document.getElementById("fcount"), fhint=document.getElementById("fhint");
-function syncFull(){ if(full.hidden) return; fimg.src=src(cur.d,cur.p); fimg.alt=img.alt; fcount.textContent=`Page ${cur.p} of ${DAYS[cur.d].pages}`; }
+function syncFull(){ if(full.hidden) return; fimg.src=src(cur.d,cur.p); fimg.alt=img.alt; fcount.textContent=label(cur.d,cur.p); }
 function openFull(){ full.hidden=false; document.body.classList.add("locked"); syncFull();
   try{ if(full.requestFullscreen) full.requestFullscreen().catch(()=>{}); else if(full.webkitRequestFullscreen) full.webkitRequestFullscreen(); }catch(e){}
   setTimeout(()=>{fhint.hidden=true},3500); }
