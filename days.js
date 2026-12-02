@@ -2,6 +2,6 @@
 const DAYS = {
  "1": {
   "title": "New Base",
-  "pages": 23
+  "pages": 26
  }
 };
