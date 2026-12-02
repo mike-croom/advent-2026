@@ -3,5 +3,10 @@ const DAYS = {
  "1": {
   "title": "New Base",
   "pages": 26
+ },
+ "2": {
+  "title": "Holiday Main Street",
+  "pages": 14,
+  "parts": true
  }
 };
