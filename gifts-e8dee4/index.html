@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Christmas">
+<meta name="theme-color" content="#14532d">
+<title>Christmas 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314532d'/><text x='50' y='70' font-size='60' text-anchor='middle'>🎁</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314532d'/><text x='50' y='70' font-size='60' text-anchor='middle'>🎁</text></svg>">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1c1917;
+    --muted: #78716c;
+    --line: #e7e5e4;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --gray-soft: #f5f5f4;
+    --header: #14532d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09;
+      --card: #1c1917;
+      --ink: #f5f5f4;
+      --muted: #a8a29e;
+      --line: #292524;
+      --green: #4ade80;
+      --green-soft: #14532d;
+      --red: #f87171;
+      --red-soft: #450a0a;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --blue: #93c5fd;
+      --blue-soft: #172554;
+      --gray-soft: #292524;
+      --header: #052e16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--header);
+    color: #fff;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 56px;
+  }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 4px 0 0; opacity: 0.75; font-size: 14px; }
+  main {
+    max-width: 640px;
+    margin: -40px auto 0;
+    padding: 0 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat .num { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .num small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .stat .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--gray-soft); margin-top: 10px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 3px; background: var(--green); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 4px 8px; }
+  .todo { display: flex; flex-wrap: wrap; gap: 6px; }
+  .todo span { font-size: 14px; padding: 5px 10px; border-radius: 999px; background: var(--gray-soft); }
+  .todo-label { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+  .todo-group + .todo-group { margin-top: 14px; }
+  .hh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hh-head h3 { margin: 0; font-size: 17px; }
+  .hh-head .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .hh-head + .bar { margin-bottom: 6px; }
+  .item:first-of-type { margin-top: 4px; }
+  .item .what { flex: 1; min-width: 0; }
+  .item .gift { font-size: 15px; }
+  .item .gift.unknown { color: var(--muted); font-style: italic; }
+  .item .for { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pill { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .s-idea { background: var(--gray-soft); color: var(--muted); }
+  .s-buy { background: var(--red-soft); color: var(--red); }
+  .s-bought { background: var(--amber-soft); color: var(--amber); }
+  .s-ready { background: var(--blue-soft); color: var(--blue); }
+  .s-wrapped { background: var(--green-soft); color: var(--green); }
+  .box-tag { font-size: 11px; margin-left: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  [hidden] { display: none !important; }
+  .lock { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: var(--header); padding: 20px; }
+  .lock-card { background: var(--card); border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 320px; text-align: center; }
+  .lock-icon { font-size: 40px; }
+  .lock-card h1 { font-size: 20px; margin: 8px 0 16px; }
+  .lock-card input { width: 100%; font-size: 28px; letter-spacing: .4em; text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+  .lock-card button { width: 100%; margin-top: 12px; font-size: 17px; font-weight: 600; padding: 12px; border: 0; border-radius: 12px; background: var(--header); color: #fff; }
+  .pin-msg { color: var(--red); font-size: 14px; min-height: 1.2em; margin: 10px 0 0; }
+  .head-row { display: flex; justify-content: space-between; align-items: center; }
+  .lock-btn { background: rgba(255,255,255,.15); border: 0; border-radius: 10px; font-size: 18px; padding: 6px 10px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="lock" class="lock" hidden>
+  <form id="pin-form" class="lock-card" autocomplete="off">
+    <div class="lock-icon">🎁</div>
+    <h1>Enter code</h1>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="Code" required>
+    <button type="submit">Open</button>
+    <p id="pin-msg" class="pin-msg" role="alert"></p>
+  </form>
+</div>
+<div id="app" hidden>
+<header>
+  <div class="head-row">
+    <h1>🎄 Christmas 2026</h1>
+    <button id="lock-btn" class="lock-btn" type="button" aria-label="Lock">🔒</button>
+  </div>
+  <p id="updated"></p>
+</header>
+<main>
+  <section class="card" aria-label="Overall progress">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <h2>Still to do</h2>
+  <section class="card" id="todo"></section>
+
+  <h2>By household</h2>
+  <div id="households"></div>
+
+  <section class="card" aria-label="Status key">
+    <div class="legend">
+      <span class="pill s-idea">Needs idea</span>
+      <span class="pill s-buy">To buy</span>
+      <span class="pill s-bought">Bought</span>
+      <span class="pill s-ready">Ready to wrap</span>
+      <span class="pill s-wrapped">Wrapped</span>
+    </div>
+  </section>
+
+  <footer>Read-only snapshot of the Christmas list</footer>
+</main>
+</div>
+
+<script>
+// Encrypted snapshot of the "Christmas 2026" sheet (AES-GCM, key from the PIN via PBKDF2)
+const PAYLOAD = {"salt": "GoBCcd7kzZ8fIuASEcrW8g==", "iv": "YD4YkI7SFLsaNh38", "iter": 250000, "data": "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"};
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(pin) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(PAYLOAD.salt), iterations: PAYLOAD.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(PAYLOAD.iv) }, key, b64(PAYLOAD.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+const STORE_KEY = "xmas2026-pin";
+function savePin(pin) { try { localStorage.setItem(STORE_KEY, pin); } catch (e) {} }
+function loadPin() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
+function forgetPin() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+const lockEl = document.getElementById("lock");
+const pinInput = document.getElementById("pin");
+const pinMsg = document.getElementById("pin-msg");
+
+async function tryUnlock(pin, remember) {
+  try {
+    const snap = await decrypt(pin);
+    if (remember) savePin(pin);
+    lockEl.hidden = true;
+    document.getElementById("app").hidden = false;
+    render(snap);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+document.getElementById("pin-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const ok = await tryUnlock(pinInput.value.trim(), true);
+  if (!ok) {
+    pinMsg.textContent = "That code isn't right.";
+    pinInput.value = "";
+    pinInput.focus();
+  }
+});
+document.getElementById("lock-btn").addEventListener("click", () => {
+  forgetPin();
+  location.reload();
+});
+
+(async () => {
+  const saved = loadPin();
+  if (saved && await tryUnlock(saved, false)) return;
+  forgetPin();
+  lockEl.hidden = false;
+  pinInput.focus();
+})();
+
+function render(snap) {
+const UPDATED = snap.updated;
+const ITEMS = snap.items.map(([household, who, gift, type, bought, received, wrapped]) =>
+  ({ household, who, gift: String(gift || "").trim(), type, bought, received, wrapped }));
+
+const needsIdea = i => !i.gift || i.gift === "?";
+function status(i) {
+  if (i.wrapped) return ["Wrapped", "s-wrapped"];
+  if (needsIdea(i)) return ["Needs idea", "s-idea"];
+  if (!i.bought) return ["To buy", "s-buy"];
+  if (i.received) return ["Ready to wrap", "s-ready"];
+  return ["Bought", "s-bought"];
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+document.getElementById("updated").textContent = "Updated " + UPDATED;
+
+// Overall stats
+const total = ITEMS.length;
+const stats = [
+  ["Bought", ITEMS.filter(i => i.bought).length],
+  ["Wrapped", ITEMS.filter(i => i.wrapped).length],
+  ["Gift boxes done", ITEMS.filter(i => i.type === "Gift box" && i.wrapped).length, ITEMS.filter(i => i.type === "Gift box").length]
+];
+const statsEl = document.getElementById("stats");
+for (const [label, n, of = total] of stats) {
+  const s = el("div", "stat");
+  const num = el("div", "num", String(n));
+  num.appendChild(el("small", null, " / " + of));
+  s.appendChild(num);
+  s.appendChild(el("div", "label", label));
+  const bar = el("div", "bar");
+  const fill = el("span");
+  fill.style.width = (of ? Math.round(100 * n / of) : 0) + "%";
+  bar.appendChild(fill);
+  s.appendChild(bar);
+  statsEl.appendChild(s);
+}
+
+// Still to do
+const todoEl = document.getElementById("todo");
+const groups = [
+  ["Need a gift idea", ITEMS.filter(needsIdea).map(i => i.who === "(everyone)" ? i.household : i.who)],
+  ["To buy", ITEMS.filter(i => !i.bought && !needsIdea(i)).map(i => (i.type === "Gift box" ? "🎁 " : "") + (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)],
+  ["Waiting to arrive / bought", ITEMS.filter(i => i.bought && !i.received && !i.wrapped).map(i => (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)],
+  ["Ready to wrap", ITEMS.filter(i => i.bought && i.received && !i.wrapped).map(i => (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)]
+];
+let anyTodo = false;
+for (const [label, list] of groups) {
+  if (!list.length) continue;
+  anyTodo = true;
+  const g = el("div", "todo-group");
+  g.appendChild(el("p", "todo-label", label + " (" + list.length + ")"));
+  const wrap = el("div", "todo");
+  [...new Set(list)].forEach(t => wrap.appendChild(el("span", null, t)));
+  g.appendChild(wrap);
+  todoEl.appendChild(g);
+}
+if (!anyTodo) todoEl.appendChild(el("p", "todo-label", "All done! 🎉"));
+
+// By household
+const hhEl = document.getElementById("households");
+const order = [...new Set(ITEMS.map(i => i.household))];
+for (const name of order) {
+  const items = ITEMS.filter(i => i.household === name);
+  const card = el("section", "card");
+  const head = el("div", "hh-head");
+  head.appendChild(el("h3", null, name));
+  const done = items.filter(i => i.wrapped).length;
+  head.appendChild(el("span", "count", done + " of " + items.length + " wrapped"));
+  card.appendChild(head);
+  const bar = el("div", "bar");
+  const fill = el("span");
+  fill.style.width = Math.round(100 * done / items.length) + "%";
+  bar.appendChild(fill);
+  card.appendChild(bar);
+  for (const i of items) {
+    const row = el("div", "item");
+    const what = el("div", "what");
+    const g = el("div", "gift" + (needsIdea(i) ? " unknown" : ""), needsIdea(i) ? "Idea needed" : i.gift);
+    if (i.type === "Gift box") g.appendChild(el("span", "box-tag", "🎁 box"));
+    what.appendChild(g);
+    what.appendChild(el("div", "for", i.who === "(everyone)" ? "For everyone" : "For " + i.who));
+    row.appendChild(what);
+    const [label, cls] = status(i);
+    row.appendChild(el("span", "pill " + cls, label));
+    card.appendChild(row);
+  }
+  hhEl.appendChild(card);
+}
+}
+</script>
+</body>
+</html>
