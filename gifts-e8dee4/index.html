@@ -114,6 +114,12 @@
   .pin-msg { color: var(--red); font-size: 14px; min-height: 1.2em; margin: 10px 0 0; }
   .head-row { display: flex; justify-content: space-between; align-items: center; }
   .lock-btn { background: rgba(255,255,255,.15); border: 0; border-radius: 10px; font-size: 18px; padding: 6px 10px; }
+  .box-contents { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
+  .step { margin-top: 10px; }
+  .step-top { display: flex; justify-content: space-between; font-size: 14px; }
+  .step .bar { margin-top: 6px; }
+  .box-for { margin-top: 16px; }
+  .todo span.done { background: var(--green-soft); color: var(--green); }
   footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
 </style>
 </head>
@@ -140,10 +146,13 @@
     <div class="stats" id="stats"></div>
   </section>
 
-  <h2>Still to do</h2>
+  <h2>Gift boxes</h2>
+  <section class="card" id="boxes"></section>
+
+  <h2>Gifts still to do</h2>
   <section class="card" id="todo"></section>
 
-  <h2>By household</h2>
+  <h2>Gifts by household</h2>
   <div id="households"></div>
 
   <section class="card" aria-label="Status key">
@@ -162,7 +171,7 @@
 
 <script>
 // Encrypted snapshot of the "Christmas 2026" sheet (AES-GCM, key from the PIN via PBKDF2)
-const PAYLOAD = {"salt": "GoBCcd7kzZ8fIuASEcrW8g==", "iv": "YD4YkI7SFLsaNh38", "iter": 250000, "data": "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"};
+const PAYLOAD = {"salt": "dwswIOpzSib+o/OdYR5rNA==", "iv": "1wCuNiNC6685qpU4", "iter": 250000, "data": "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"};
 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pin) {
@@ -241,35 +250,75 @@ function el(tag, cls, text) {
 
 document.getElementById("updated").textContent = "Updated " + UPDATED;
 
+const GIFTS = ITEMS.filter(i => i.type !== "Gift box");
+const BOXES = ITEMS.filter(i => i.type === "Gift box");
+const name = i => i.who === "(everyone)" ? i.household : i.who;
+
+function addBar(parent, n, of) {
+  const bar = el("div", "bar");
+  const fill = el("span");
+  fill.style.width = (of ? Math.round(100 * n / of) : 0) + "%";
+  bar.appendChild(fill);
+  parent.appendChild(bar);
+}
+
 // Overall stats
-const total = ITEMS.length;
 const stats = [
-  ["Bought", ITEMS.filter(i => i.bought).length],
-  ["Wrapped", ITEMS.filter(i => i.wrapped).length],
-  ["Gift boxes done", ITEMS.filter(i => i.type === "Gift box" && i.wrapped).length, ITEMS.filter(i => i.type === "Gift box").length]
+  ["Gifts bought", GIFTS.filter(i => i.bought).length, GIFTS.length],
+  ["Gifts wrapped", GIFTS.filter(i => i.wrapped).length, GIFTS.length],
+  ["Boxes done", BOXES.filter(i => i.wrapped).length, BOXES.length]
 ];
 const statsEl = document.getElementById("stats");
-for (const [label, n, of = total] of stats) {
+for (const [label, n, of] of stats) {
   const s = el("div", "stat");
   const num = el("div", "num", String(n));
   num.appendChild(el("small", null, " / " + of));
   s.appendChild(num);
   s.appendChild(el("div", "label", label));
-  const bar = el("div", "bar");
-  const fill = el("span");
-  fill.style.width = (of ? Math.round(100 * n / of) : 0) + "%";
-  bar.appendChild(fill);
-  s.appendChild(bar);
+  addBar(s, n, of);
   statsEl.appendChild(s);
 }
 
-// Still to do
+// Gift boxes, consolidated
+const boxEl = document.getElementById("boxes");
+if (BOXES.length) {
+  const contents = [...new Set(BOXES.map(i => i.gift).filter(g => g && g !== "?"))];
+  const head = el("div", "hh-head");
+  head.appendChild(el("h3", null, "🎁 " + BOXES.length + " gift boxes to make"));
+  boxEl.appendChild(head);
+  if (contents.length) boxEl.appendChild(el("p", "box-contents", "Each box: " + contents.join(" · ")));
+  const steps = [
+    ["Supplies bought", BOXES.filter(i => i.bought).length],
+    ["Supplies here", BOXES.filter(i => i.received || (i.bought && i.wrapped)).length],
+    ["Assembled & wrapped", BOXES.filter(i => i.wrapped).length]
+  ];
+  for (const [label, n] of steps) {
+    const r = el("div", "step");
+    const top = el("div", "step-top");
+    top.appendChild(el("span", null, label));
+    top.appendChild(el("span", "count", n + " / " + BOXES.length));
+    r.appendChild(top);
+    addBar(r, n, BOXES.length);
+    boxEl.appendChild(r);
+  }
+  const list = el("div", "todo box-list");
+  for (const i of BOXES) {
+    const t = el("span", i.wrapped ? "done" : null, (i.wrapped ? "✓ " : "") + name(i));
+    list.appendChild(t);
+  }
+  boxEl.appendChild(el("p", "todo-label box-for", "Going to"));
+  boxEl.appendChild(list);
+} else {
+  boxEl.hidden = true;
+}
+
+// Still to do (gifts only; boxes are tracked above)
 const todoEl = document.getElementById("todo");
 const groups = [
-  ["Need a gift idea", ITEMS.filter(needsIdea).map(i => i.who === "(everyone)" ? i.household : i.who)],
-  ["To buy", ITEMS.filter(i => !i.bought && !needsIdea(i)).map(i => (i.type === "Gift box" ? "🎁 " : "") + (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)],
-  ["Waiting to arrive / bought", ITEMS.filter(i => i.bought && !i.received && !i.wrapped).map(i => (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)],
-  ["Ready to wrap", ITEMS.filter(i => i.bought && i.received && !i.wrapped).map(i => (i.who === "(everyone)" ? i.household : i.who) + " – " + i.gift)]
+  ["Need a gift idea", GIFTS.filter(needsIdea).map(name)],
+  ["To buy", GIFTS.filter(i => !i.bought && !needsIdea(i)).map(i => name(i) + " – " + i.gift)],
+  ["Waiting to arrive / bought", GIFTS.filter(i => i.bought && !i.received && !i.wrapped).map(i => name(i) + " – " + i.gift)],
+  ["Ready to wrap", GIFTS.filter(i => i.bought && i.received && !i.wrapped).map(i => name(i) + " – " + i.gift)]
 ];
 let anyTodo = false;
 for (const [label, list] of groups) {
@@ -282,16 +331,16 @@ for (const [label, list] of groups) {
   g.appendChild(wrap);
   todoEl.appendChild(g);
 }
-if (!anyTodo) todoEl.appendChild(el("p", "todo-label", "All done! 🎉"));
+if (!anyTodo) todoEl.appendChild(el("p", "todo-label", "All gifts wrapped! 🎉"));
 
 // By household
 const hhEl = document.getElementById("households");
-const order = [...new Set(ITEMS.map(i => i.household))];
-for (const name of order) {
-  const items = ITEMS.filter(i => i.household === name);
+const order = [...new Set(GIFTS.map(i => i.household))];
+for (const hh of order) {
+  const items = GIFTS.filter(i => i.household === hh);
   const card = el("section", "card");
   const head = el("div", "hh-head");
-  head.appendChild(el("h3", null, name));
+  head.appendChild(el("h3", null, hh));
   const done = items.filter(i => i.wrapped).length;
   head.appendChild(el("span", "count", done + " of " + items.length + " wrapped"));
   card.appendChild(head);
@@ -304,7 +353,6 @@ for (const name of order) {
     const row = el("div", "item");
     const what = el("div", "what");
     const g = el("div", "gift" + (needsIdea(i) ? " unknown" : ""), needsIdea(i) ? "Idea needed" : i.gift);
-    if (i.type === "Gift box") g.appendChild(el("span", "box-tag", "🎁 box"));
     what.appendChild(g);
     what.appendChild(el("div", "for", i.who === "(everyone)" ? "For everyone" : "For " + i.who));
     row.appendChild(what);
