@@ -21,7 +21,7 @@ const DAYS = {
  },
  "5": {
   "title": "Spiral Hill",
-  "pages": 8,
+  "pages": 9,
   "parts": true
  }
 };
