@@ -28,5 +28,10 @@ const DAYS = {
   "title": "Jack's House",
   "pages": 10,
   "parts": true
+ },
+ "7": {
+  "title": "Town Hall",
+  "pages": 16,
+  "parts": true
  }
 };
