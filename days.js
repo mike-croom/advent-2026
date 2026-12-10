@@ -43,5 +43,10 @@ const DAYS = {
   "title": "Graveyard",
   "pages": 7,
   "parts": true
+ },
+ "10": {
+  "title": "Pumpkin Patch",
+  "pages": 6,
+  "parts": true
  }
 };
