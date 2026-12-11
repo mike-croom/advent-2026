@@ -48,5 +48,10 @@ const DAYS = {
   "title": "Pumpkin Patch",
   "pages": 6,
   "parts": true
+ },
+ "11": {
+  "title": "Halloween Fades to Snow",
+  "pages": 6,
+  "parts": true
  }
 };
