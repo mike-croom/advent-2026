@@ -53,5 +53,10 @@ const DAYS = {
   "title": "Halloween Fades to Snow",
   "pages": 6,
   "parts": true
+ },
+ "12": {
+  "title": "Portal Grove",
+  "pages": 11,
+  "parts": true
  }
 };
