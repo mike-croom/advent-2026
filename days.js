@@ -58,5 +58,10 @@ const DAYS = {
   "title": "Portal Grove",
   "pages": 11,
   "parts": true
+ },
+ "13": {
+  "title": "Elf Club House",
+  "pages": 8,
+  "parts": true
  }
 };
