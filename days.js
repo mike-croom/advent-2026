@@ -68,5 +68,10 @@ const DAYS = {
   "title": "Festive Gingerbread House",
   "pages": 7,
   "parts": true
+ },
+ "15": {
+  "title": "Elf Workshop Yard",
+  "pages": 7,
+  "parts": true
  }
 };
