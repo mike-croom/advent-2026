@@ -73,5 +73,10 @@ const DAYS = {
   "title": "Elf Workshop Yard",
   "pages": 7,
   "parts": true
+ },
+ "16": {
+  "title": "Santa's Post Office",
+  "pages": 8,
+  "parts": true
  }
 };
