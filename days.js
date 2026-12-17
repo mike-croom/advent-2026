@@ -78,5 +78,10 @@ const DAYS = {
   "title": "Santa's Post Office",
   "pages": 8,
   "parts": true
+ },
+ "17": {
+  "title": "Mountain Range",
+  "pages": 28,
+  "parts": true
  }
 };
