@@ -88,5 +88,10 @@ const DAYS = {
   "title": "Fir Forest",
   "pages": 9,
   "parts": true
+ },
+ "19": {
+  "title": "Ski Slope Bottom",
+  "pages": 6,
+  "parts": true
  }
 };
