@@ -98,5 +98,10 @@ const DAYS = {
   "title": "Ski Slope Top",
   "pages": 8,
   "parts": true
+ },
+ "21": {
+  "title": "Alpine Lodge",
+  "pages": 10,
+  "parts": true
  }
 };
