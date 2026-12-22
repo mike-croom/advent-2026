@@ -103,5 +103,10 @@ const DAYS = {
   "title": "Alpine Lodge",
   "pages": 10,
   "parts": true
+ },
+ "22": {
+  "title": "Reindeer Barn",
+  "pages": 7,
+  "parts": true
  }
 };
