@@ -108,5 +108,10 @@ const DAYS = {
   "title": "Reindeer Barn",
   "pages": 7,
   "parts": true
+ },
+ "23": {
+  "title": "Family Christmas Tree",
+  "pages": 7,
+  "parts": true
  }
 };
