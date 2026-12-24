@@ -113,5 +113,10 @@ const DAYS = {
   "title": "Family Christmas Tree",
   "pages": 7,
   "parts": true
+ },
+ "24": {
+  "title": "Santa's Sleigh",
+  "pages": 16,
+  "parts": true
  }
 };
